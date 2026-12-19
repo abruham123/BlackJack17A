@@ -37,9 +37,43 @@ Player::Player(const char nm[], int mxHands, int mxCards, float bank) {
     }
 }
 
+void Player::copyHands(const Player &other) {
+    maxHands = other.maxHands;
+    nHands = other.nHands;
+    hands = new Hand[maxHands];
+    for (int i = 0; i < maxHands; i++) {
+        hands[i] = other.hands[i];  // Hand assignment deep-copies cards
+    }
+}
+
+Player::Player(const Player &other) {
+    strncpy(name, other.name, 32);
+    name[31] = '\0';
+    displayName = other.displayName;
+    bankroll = other.bankroll;
+    wins = other.wins;
+    losses = other.losses;
+    games = other.games;
+    copyHands(other);
+}
+
 Player::~Player() {
     delete [] hands;
     hands = nullptr;
+}
+
+Player &Player::operator=(const Player &other) {
+    if (this == &other) return *this;
+    delete [] hands;
+    strncpy(name, other.name, 32);
+    name[31] = '\0';
+    displayName = other.displayName;
+    bankroll = other.bankroll;
+    wins = other.wins;
+    losses = other.losses;
+    games = other.games;
+    copyHands(other);
+    return *this;
 }
 
 void Player::setName(const char nm[]) {
@@ -132,8 +166,7 @@ void Player::show() const {
 
 void Player::showHand(int seat) const {
     if (seat < 0 || seat >= nHands) return;
-    hands[seat].display();
-    cout << "(" << hands[seat].getValue() << ")";
+    cout << hands[seat];  // friend operator<<
 }
 
 Hand &Player::getHand(int seat) {

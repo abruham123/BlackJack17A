@@ -3,17 +3,21 @@
  * Author: Abraham Murillo
  * Created on December 18, 2026
  * Purpose: Hand class implementation. Scores a blackjack hand.
+ *          Copy constructor / assignment deep-copy the heap card array.
  */
 
 #include "Hand.h"
 #include <iostream>
 using namespace std;
 
+int Hand::objCount = 0;
+
 Hand::Hand() {
     maxCards = 12;
     nCards = 0;
     wager = 0.0f;
     cards = new Card[maxCards];
+    objCount++;
 }
 
 Hand::Hand(int mx) {
@@ -21,11 +25,37 @@ Hand::Hand(int mx) {
     nCards = 0;
     wager = 0.0f;
     cards = new Card[maxCards];
+    objCount++;
+}
+
+Hand::Hand(const Hand &other) {
+    maxCards = other.maxCards;
+    nCards = other.nCards;
+    wager = other.wager;
+    cards = new Card[maxCards];
+    for (int i = 0; i < nCards; i++) {
+        cards[i] = other.cards[i];
+    }
+    objCount++;
 }
 
 Hand::~Hand() {
     delete [] cards;
     cards = nullptr;
+    objCount--;
+}
+
+Hand &Hand::operator=(const Hand &other) {
+    if (this == &other) return *this;
+    delete [] cards;
+    maxCards = other.maxCards;
+    nCards = other.nCards;
+    wager = other.wager;
+    cards = new Card[maxCards];
+    for (int i = 0; i < nCards; i++) {
+        cards[i] = other.cards[i];
+    }
+    return *this;
 }
 
 void Hand::clear() {
@@ -95,4 +125,20 @@ void Hand::setMax(int mx) {
     nCards = 0;
     wager = 0.0f;
     cards = new Card[maxCards];
+}
+
+Card Hand::operator[](int i) const {
+    return getCard(i);
+}
+
+bool Hand::operator==(const Hand &right) const {
+    return getValue() == right.getValue();
+}
+
+ostream &operator<<(ostream &out, const Hand &h) {
+    for (int i = 0; i < h.nCards; i++) {
+        out << h.cards[i].face() << h.cards[i].suit() << " ";
+    }
+    out << "(" << h.getValue() << ")";
+    return out;
 }
