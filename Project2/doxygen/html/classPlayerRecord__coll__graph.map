@@ -1,0 +1,9 @@
+<map id="PlayerRecord" name="PlayerRecord">
+<area shape="rect" id="Node000001" title=" " alt="" coords="17,189,182,584"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,42,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="30,72,51,165,53,173,47,173,46,166,30,77"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="82,5,118,75"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="100,72,102,172,97,172,99,77"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="177,5,201,75"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="182,72,162,166,160,174,155,173,157,165,181,77"/>
+</map>

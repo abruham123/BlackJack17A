@@ -1,0 +1,9 @@
+<map id="AbsPlayer" name="AbsPlayer">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,281,163,559"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,140,63,209"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="44,206,49,257,50,265,45,265,44,258,43,212"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="90,140,159,209"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="120,207,112,265,107,264,118,212"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="67,5,182,91"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="125,103,127,140,122,140,124,108"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="GameConfig" name="GameConfig">
+<area shape="rect" id="Node000001" title=" " alt="" coords="23,168,188,525"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,30,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="25,72,46,143,48,151,43,152,41,145,26,77"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="88,5,124,75"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="106,72,108,151,103,151,105,77"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="184,5,220,75"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="194,72,175,145,172,153,167,151,170,143,192,77"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="Player::clearHands" name="Player::clearHands">
+<area shape="rect" id="Node000001" title=" " alt="" coords="459,31,593,57"/>
+<area shape="rect" id="Node000002" href="$classDealer.html#ab901e82f15d06a0eba37df9286c227e1" title=" " alt="" coords="281,5,410,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="442,33,410,30,410,25,447,32"/>
+<area shape="rect" id="Node000005" href="$classPlayer.html#a02eddc2bbbc006d1ebbbe9b060628d2a" title=" " alt="" coords="280,56,411,83"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="447,55,412,63,412,57,441,56"/>
+<area shape="rect" id="Node000003" href="$classTable.html#ae3554d217d3ed0b0677475746d4303ba" title=" " alt="" coords="104,31,232,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="263,31,232,38,232,32,268,30"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html#a2c3f6775325c30275d11c6abee2db6a0" title=" " alt="" coords="6,31,56,57"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="87,45,57,47,56,41,91,43"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="53,16,46,12,31,9,17,11,10,16,8,22,12,30,7,31,3,22,6,13,16,6,31,4,48,7,58,15"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="261,58,232,56,232,50,267,58"/>
+</map>
