@@ -2,10 +2,9 @@
  * File:   main.cpp
  * Author: Abraham Murillo
  * Created on December 18, 2026
- * Purpose: Project 2 Version 2 — Chapter 14 on top of the V1 classes.
- *          Adds static members, a friend <<, copy constructors,
- *          operators [] and ==, and a Table that aggregates the game.
- *          Rules stay the same as Project 1 / V1.
+ * Purpose: Project 2 Version 3 — Chapters 15 and 16 on top of V1/V2.
+ *          Inheritance, polymorphism, exceptions, templates, and STL.
+ *          Rules stay the same as Project 1.
  */
 
 //System Libraries
@@ -15,17 +14,22 @@
 #include <ctime>
 #include <cctype>
 #include <fstream>
+#include <limits>
+#include <vector>
 using namespace std;
 
 //User Libraries
 #include "Card.h"
 #include "Deck.h"
 #include "Hand.h"
+#include "AbsPlayer.h"
 #include "Dealer.h"
 #include "Player.h"
 #include "GameConfig.h"
 #include "PlayerRecord.h"
 #include "Table.h"
+#include "MinMax.h"
+#include "SimpleVector.h"
 
 //Global Constants Only, No Global Variables
 const bool  HIT_SOFT_17 = false;
@@ -36,6 +40,11 @@ const int   MAX_HANDS   = 4;
 void settleHand(Player &player, const Hand &playerH, const Hand &dealerH,
                 bool playerBJ, float bjPay);
 char readChoice();
+void clearBadInput();
+bool readBet(float &bet);
+void openSave(fstream &file, const char path[]);
+int loadHistory(fstream &file, vector<PlayerRecord> &history);
+void showSeats(AbsPlayer *seat[], int nSeat);
 
 //Execution Begins Here
 int main(int, char**) {
@@ -43,24 +52,53 @@ int main(int, char**) {
     cout << fixed << setprecision(2);
 
     GameConfig cfg(1, HIT_SOFT_17, GameConfig::getDefaultBjPay());
-
     fstream cfgFile;
     fstream recFile;
-    cfgFile.open("config.bin", ios::in | ios::out | ios::binary | ios::trunc);
-    recFile.open("players.bin", ios::in | ios::out | ios::binary | ios::trunc);
-    if (!cfgFile || !recFile) {
-        cout << "Could not open save files.\n";
+    vector<PlayerRecord> history;
+
+    try {
+        openSave(cfgFile, "config.bin");
+        openSave(recFile, "players.bin");
+    } catch (PlayerRecord::FileError e) {
+        cout << e.what() << endl;
         return 1;
     }
-    cfg.save(cfgFile);
 
-    PlayerRecord recs[1];
-    Table table(cfg, MAX_HANDS, MAX_CARDS, 100.0f);
+    cfgFile.clear();
+    cfgFile.seekg(0, ios::end);
+    if (cfgFile.tellg() > 0) {
+        cfgFile.seekg(0);
+        cfg.load(cfgFile);
+        cout << "Loaded saved rules: ";
+        cfg.display();
+    } else {
+        cfg.save(cfgFile);
+    }
+
+    int nSaved = loadHistory(recFile, history);
+    float startBank = 100.0f;
+    if (nSaved > 0) {
+        cout << "Previous sessions:\n";
+        SimpleVector<PlayerRecord> snap(nSaved);
+        for (int i = 0; i < nSaved; i++) {
+            history[i].display();
+            snap[i] = history[i];
+        }
+        startBank = snap[nSaved - 1].getBankroll();
+        if (startBank <= 0.0f) startBank = 100.0f;
+        cout << "Continuing from last bankroll $" << startBank << "\n";
+    }
+
+    Table table(cfg, MAX_HANDS, MAX_CARDS, startBank);
+    if (nSaved > 0) {
+        table.getPlayer().setStats(history.back().getGames(),
+                                   history.back().getWins(),
+                                   history.back().getLosses());
+    }
     table.getDeck().shuffle();
 
-    cout << "\n===== BLACKJACK Project 2 v2 =====\n";
-    cout << "Bankroll starts at $100.  No insurance.\n";
-    cout << "[h] hit  [s] stand  [d] double  [p] split\n";
+    cout << "\n===== BLACKJACK Project 2 v3 =====\n";
+    cout << "No insurance.  Hit / stand / double / split.\n";
     cout << "Hands alive: " << Hand::getObjCount()
          << "  Decks alive: " << Deck::getObjCount() << "\n";
 
@@ -77,11 +115,16 @@ int main(int, char**) {
 
         float bet = 0.0f;
         cout << "\n----------------------------\n";
-        cout << "Bankroll: $" << player.getBankroll() << "\nBet: ";
-        cin >> bet;
-        if (bet <= 0.0f || bet > player.getBankroll()) {
-            cout << "Invalid bet.\nAgain (y/n)? ";
-            cin >> again;
+        cout << "Bankroll: $" << player.getBankroll()
+             << "  max bet $" << maximum(player.getBankroll(), 0.0f) << "\nBet: ";
+        if (!readBet(bet)) {
+            cout << "Enter a number for the bet.\n";
+            continue;
+        }
+        try {
+            player.checkBet(bet);
+        } catch (Player::InvalidBet e) {
+            cout << e.what() << endl;
             continue;
         }
 
@@ -93,7 +136,6 @@ int main(int, char**) {
         player.showHand(0);
         cout << "\n";
 
-        // Copy constructor: snapshot of the opening hand
         Hand opening(player.getHand(0));
         cout << "Opening snapshot: " << opening
              << "  first card " << opening[0].face() << opening[0].suit() << "\n";
@@ -104,7 +146,7 @@ int main(int, char**) {
 
         if (playerBJ || dealerBJ) {
             dealer.showHand();
-            settleHand(player, player.getHand(0), dealer.getHand(),
+            settleHand(player, player.getHand(0), dealer.dealerHand(),
                        playerBJ, table.getConfig().getBjPay());
         } else {
             bool firstAction = true;
@@ -157,7 +199,7 @@ int main(int, char**) {
                         }
                     }
                     handDone = true;
-                } else if (isalpha(static_cast<unsigned char>(choice))) {
+                } else {
                     cout << "Use h, s, d, or p.\n";
                 }
                 firstAction = false;
@@ -171,28 +213,38 @@ int main(int, char**) {
 
             dealer.showHand();
             for (int h = 0; h < player.getNHands(); h++) {
-                // operator== : same blackjack total is a push candidate
-                if (player.getHand(h) == dealer.getHand() &&
+                if (player.getHand(h) == dealer.dealerHand() &&
                     !player.getHand(h).isBust() &&
                     dealer.getValue() <= 21) {
                     cout << "  Totals match.\n";
                 }
-                settleHand(player, player.getHand(h), dealer.getHand(),
+                settleHand(player, player.getHand(h), dealer.dealerHand(),
                            false, table.getConfig().getBjPay());
             }
         }
 
-        player.show();
+        AbsPlayer *seat[2];
+        seat[0] = &player;
+        seat[1] = &dealer;
+        showSeats(seat, 2);
+
         cout << "Again (y/n)? ";
         cin >> again;
+        if (!cin) {
+            clearBadInput();
+            again = 'n';
+        }
     }
 
-    recs[0].setRecord(table.getPlayer().getName(), table.getPlayer().getBankroll(),
-                      table.getPlayer().getGames(), table.getPlayer().getWins(),
-                      table.getPlayer().getLosses());
-    recs[0].save(recFile);
-    cout << "\nSaved: ";
-    recs[0].display();
+    PlayerRecord rec;
+    rec.setRecord(table.getPlayer().getName(), table.getPlayer().getBankroll(),
+                  table.getPlayer().getGames(), table.getPlayer().getWins(),
+                  table.getPlayer().getLosses());
+    recFile.clear();
+    recFile.seekp(0, ios::end);
+    rec.save(recFile);
+    cout << "\nSaved session " << (nSaved + 1) << ": ";
+    rec.display();
     cout << "Thanks for playing.\n";
 
     cfgFile.close();
@@ -202,10 +254,55 @@ int main(int, char**) {
     return 0;
 }
 
+void clearBadInput() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+bool readBet(float &bet) {
+    if (!(cin >> bet)) {
+        clearBadInput();
+        return false;
+    }
+    return true;
+}
+
 char readChoice() {
     char choice;
-    cin >> choice;
+    if (!(cin >> choice)) {
+        clearBadInput();
+        return '?';
+    }
     return static_cast<char>(toupper(static_cast<unsigned char>(choice)));
+}
+
+void openSave(fstream &file, const char path[]) {
+    file.open(path, ios::in | ios::out | ios::binary);
+    if (!file) {
+        file.clear();
+        file.open(path, ios::in | ios::out | ios::binary | ios::trunc);
+    }
+    if (!file) throw PlayerRecord::FileError();
+}
+
+int loadHistory(fstream &file, vector<PlayerRecord> &history) {
+    file.clear();
+    file.seekg(0);
+    PlayerRecord row;
+    while (row.load(file)) {
+        history.push_back(row);
+    }
+    file.clear();
+    return static_cast<int>(history.size());
+}
+
+void showSeats(AbsPlayer *seat[], int nSeat) {
+    cout << "Table seats:\n";
+    for (int i = 0; i < nSeat; i++) {
+        cout << "  " << seat[i]->getName()
+             << " total " << seat[i]->getValue() << "  ";
+        seat[i]->show();
+    }
 }
 
 void settleHand(Player &player, const Hand &playerH, const Hand &dealerH,
@@ -213,10 +310,11 @@ void settleHand(Player &player, const Hand &playerH, const Hand &dealerH,
     int pv = playerH.getValue();
     int dv = dealerH.getValue();
     float bet = playerH.getWager();
+    float floorBet = minimum(bet, player.getBankroll() + bet);
 
     player.recordGame();
     if (pv > 21) {
-        cout << "  Bust — lose $" << bet << endl;
+        cout << "  Bust — lose $" << floorBet << endl;
         player.recordLoss();
     } else if (dv > 21) {
         cout << "  Dealer bust — win $" << bet << endl;

@@ -1,20 +1,26 @@
-# Blackjack — Project 2 Version 2
+# Blackjack — Project 2 Version 3
 
-Chapter 13 classes plus Chapter 14 “more about classes” for Abraham Murillo’s CSC/CIS 17A Blackjack game.
+Final CSC/CIS 17A Project 2 build for Abraham Murillo. Chapters 13–16.
 
-Project 1 remains in `Project/`. Version 1 is on `main` from PR #12. This folder is Version 2.
+Project 1 stays in `Project/`. Version 1 is the Chapter 13 class rebuild. Version 2 added Chapter 14. This folder is the submission version.
 
-## What Version 2 adds
+GitHub: https://github.com/abruham123/BlackJack17A
 
-- **Static members:** `Hand::objCount`, `Deck::objCount`, `GameConfig::DEFAULT_BJ_PAY`
-- **Friend:** `operator<<` prints a `Hand` without making `cards` public
-- **Copy constructors / assignment:** `Hand`, `Deck`, and `Player` (heap owners)
-- **Three operators:** `Hand::operator[]`, `Hand::operator==`, friend `operator<<`
-- **Aggregation:** `Table` holds `GameConfig`, `Deck`, `Dealer`, and `Player`
+## What Version 3 covers
 
-Rules stay the same as Project 1 / V1: hit / stand / double / split, dealer stands on 17, blackjack pays 3:2, no insurance, bankroll, W/L, binary save.
+- Chapter 13 classes, private data, `.h`/`.cpp` split, constructors, destructors, arrays of objects
+- Chapter 14 static members, friend `<<`, copy constructors, operators `[]` `==` `<<`, `Table` aggregation
+- Chapter 15 protected members, `AbsPlayer` abstract base, `Player` derived, `Dealer` derived from `Player`, polymorphic `AbsPlayer *` seats
+- Chapter 16 nested exceptions, `MinMax` function templates, `SimpleVector` class template, `vector` save history
 
-Version 2 does **not** add Chapter 15–16 items (inheritance, exceptions, templates, STL).
+Rules stay the same: hit / stand / double / split, dealer stands on 17, blackjack pays 3:2, no insurance.
+
+## Rubric fixes carried forward from Project 1
+
+- Letter bets no longer loop forever. Bad input is cleared and the player is asked again.
+- `players.bin` keeps more than one session. The next run loads those records and continues from the last bankroll.
+- `main_flowchart.drawio` is the draw.io source for the `main` flowchart.
+- `PSEUDOCODE.md` and `DEVELOPMENT.md` record the procedure and the three versions.
 
 ## Build and run
 
@@ -26,10 +32,14 @@ make
 
 ## Planned tag
 
-`project2-v2.0.0` after this version is frozen. Version 1 stays on `main`.
+`project2-v3.0.0` after this version is frozen.
 
 ## Docs in this folder
 
-- `CHECKOFF.md` — Chapter 13 and 14 line map
-- `UML.md` — class diagram with aggregation and operators
-- `FLOWCHART.md` — `main` flow after the Table class
+- `CHECKOFF.md` — all 100 checkoff points
+- `UML.md` — class diagram
+- `FLOWCHART.md` — text flow of `main`
+- `main_flowchart.drawio` — draw.io source
+- `PSEUDOCODE.md`
+- `DEVELOPMENT.md`
+- `GITHUB_LINK.txt`

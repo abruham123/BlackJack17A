@@ -8,12 +8,9 @@
 
 #include "Player.h"
 #include <iostream>
-#include <cstring>
 using namespace std;
 
-Player::Player() {
-    name[0] = '\0';
-    displayName = "";
+Player::Player() : AbsPlayer() {
     bankroll = 100.0f;
     maxHands = 4;
     nHands = 1;
@@ -23,7 +20,7 @@ Player::Player() {
     hands = new Hand[maxHands];
 }
 
-Player::Player(const char nm[], int mxHands, int mxCards, float bank) {
+Player::Player(const char nm[], int mxHands, int mxCards, float bank) : AbsPlayer() {
     maxHands = (mxHands >= 1) ? mxHands : 1;
     nHands = 1;
     wins = 0;
@@ -42,14 +39,12 @@ void Player::copyHands(const Player &other) {
     nHands = other.nHands;
     hands = new Hand[maxHands];
     for (int i = 0; i < maxHands; i++) {
-        hands[i] = other.hands[i];  // Hand assignment deep-copies cards
+        hands[i] = other.hands[i];
     }
 }
 
-Player::Player(const Player &other) {
-    strncpy(name, other.name, 32);
-    name[31] = '\0';
-    displayName = other.displayName;
+Player::Player(const Player &other) : AbsPlayer() {
+    setName(other.name);
     bankroll = other.bankroll;
     wins = other.wins;
     losses = other.losses;
@@ -65,21 +60,13 @@ Player::~Player() {
 Player &Player::operator=(const Player &other) {
     if (this == &other) return *this;
     delete [] hands;
-    strncpy(name, other.name, 32);
-    name[31] = '\0';
-    displayName = other.displayName;
+    setName(other.name);
     bankroll = other.bankroll;
     wins = other.wins;
     losses = other.losses;
     games = other.games;
     copyHands(other);
     return *this;
-}
-
-void Player::setName(const char nm[]) {
-    strncpy(name, nm, 31);
-    name[31] = '\0';
-    displayName = string(name);
 }
 
 void Player::clearHands() {
@@ -93,6 +80,15 @@ void Player::startRound(float bet) {
     clearHands();
     hands[0].setWager(bet);
     bankroll -= bet;
+}
+
+void Player::checkBet(float bet) const {
+    if (bet <= 0.0f) {
+        throw InvalidBet("Bet must be greater than zero.");
+    }
+    if (bet > bankroll) {
+        throw InvalidBet("Bet is larger than the bankroll.");
+    }
 }
 
 bool Player::canPlay() const {
@@ -118,7 +114,6 @@ void Player::hit(int seat, Card c) {
 }
 
 void Player::stand() {
-    // Stand is a no-op on the player object; main ends the turn.
 }
 
 bool Player::doubleDown(int seat, Card c) {
@@ -146,6 +141,16 @@ void Player::addMoney(float amt) {
     bankroll += amt;
 }
 
+void Player::setBankroll(float bank) {
+    bankroll = (bank > 0.0f) ? bank : 0.0f;
+}
+
+void Player::setStats(int g, int w, int l) {
+    games = (g >= 0) ? g : 0;
+    wins = (w >= 0) ? w : 0;
+    losses = (l >= 0) ? l : 0;
+}
+
 void Player::recordWin() {
     wins++;
 }
@@ -164,9 +169,13 @@ void Player::show() const {
          << "  (games " << games << ")\n";
 }
 
+int Player::getValue() const {
+    return hands[0].getValue();
+}
+
 void Player::showHand(int seat) const {
     if (seat < 0 || seat >= nHands) return;
-    cout << hands[seat];  // friend operator<<
+    cout << hands[seat];
 }
 
 Hand &Player::getHand(int seat) {
