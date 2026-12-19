@@ -1,0 +1,6 @@
+<map id="Player::InvalidBet::what" name="Player::InvalidBet::what">
+<area shape="rect" id="Node000001" title=" " alt="" coords="104,21,229,64"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#a2c3f6775325c30275d11c6abee2db6a0" title=" " alt="" coords="6,29,56,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,44,56,45,56,40,91,42"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="52,15,46,10,31,8,17,10,10,14,8,20,12,28,7,30,3,21,6,11,15,5,31,3,48,5,58,13"/>
+</map>

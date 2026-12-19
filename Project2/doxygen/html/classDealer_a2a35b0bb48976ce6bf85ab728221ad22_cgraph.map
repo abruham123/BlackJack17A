@@ -1,0 +1,7 @@
+<map id="Dealer::takeCard" name="Dealer::takeCard">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,127,32"/>
+<area shape="rect" id="Node000002" href="$classPlayer.html#aecc0175a28b9f8b29e5ae34077b499c7" title=" " alt="" coords="175,5,256,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,16,163,18,157,19,128,21"/>
+<area shape="rect" id="Node000003" href="$classHand.html#a457483311a55a82a852187626048d572" title=" " alt="" coords="304,5,416,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="256,16,291,19,286,19,257,21"/>
+</map>

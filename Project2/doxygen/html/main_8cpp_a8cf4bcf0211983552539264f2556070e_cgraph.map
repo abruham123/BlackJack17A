@@ -1,0 +1,10 @@
+<map id="showSeats" name="showSeats">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,92,83"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="20,56,15,47,19,38,30,32,49,29,68,32,80,40,75,41,67,37,49,35,32,37,23,41,21,47,25,55"/>
+<area shape="rect" id="Node000002" href="$classAbsPlayer.html#ad712c70f04b12bc6ac33e88ec26f44a0" title=" " alt="" coords="140,5,284,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,53,154,35,150,39,94,58"/>
+<area shape="rect" id="Node000003" href="$classAbsPlayer.html#a54629c46b7168b621cdd679feb0411d9" title=" " alt="" coords="141,56,283,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="92,67,127,68,123,70,93,72"/>
+<area shape="rect" id="Node000004" href="$classAbsPlayer.html#a13bee66dab5a45d4db412255e4d0f83f" title=" " alt="" coords="151,107,272,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="93,80,154,100,149,103,92,85"/>
+</map>

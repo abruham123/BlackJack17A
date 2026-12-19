@@ -43,3 +43,16 @@ make
 - `PSEUDOCODE.md`
 - `DEVELOPMENT.md`
 - `GITHUB_LINK.txt`
+- `Project2WriteUp.pdf` — formal write-up with figures
+- `screenshots/` — annotated gameplay screenshots
+- `figures/` — UML and call-graph images from the Doxygen run
+- `doxygen/html/index.html` — generated Doxygen site, including UML and call graphs
+- `Doxyfile` — settings used to generate that HTML
+
+Open the Doxygen site in a browser:
+
+```bash
+open doxygen/html/index.html
+```
+
+To zip for Canvas, put the cleaned `Project2` contents in a parent folder named `Project_2`, including the Doxygen HTML and `GITHUB_LINK.txt`.

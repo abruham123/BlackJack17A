@@ -13,7 +13,7 @@ Source: `Project2CheckOfSheet.pdf`. Fill Where and Line # from this map.
 | 13.7, 8, 10 | Constructors | default + parameterized | Card.h 18–19; Deck.h 23–24; Hand.h 25–26; Player.h 38–39; Dealer.h 17–18; GameConfig.h 22–23; Table.h 25–26 |
 | 13.9 | Destructors | heap owners and virtual bases | Deck.cpp 44–48; Hand.cpp 42–46; AbsPlayer.cpp 16–17; Player.cpp 54–57; Dealer.cpp 18–19 |
 | 13.12 | Arrays of Objects | shoe, seats, history | Deck.h `Card *card`; Player.h 20 `Hand *hands`; main.cpp 57 `vector<PlayerRecord>` |
-| 13.16 | UML | `UML.md` | class diagram |
+| 13.16 | UML | `UML.md`, `doxygen/html/hierarchy.html`, `figures/uml_inheritance.png` | class diagram |
 
 ## Chapter 14 — More about Classes (26 pts)
 
