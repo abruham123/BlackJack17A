@@ -48,9 +48,7 @@ void Dealer::showUpCard() const {
 }
 
 void Dealer::showHand() const {
-    cout << "Dealer: ";
-    hand.display();
-    cout << "(" << hand.getValue() << ")\n";
+    cout << "Dealer: " << hand << "\n";
 }
 
 int Dealer::getValue() const {

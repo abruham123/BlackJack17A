@@ -3,12 +3,15 @@
  * Author: Abraham Murillo
  * Created on December 18, 2026
  * Purpose: Hand class specification. One seat: cards, count, and wager.
+ *          Version 2 adds copy constructor, [], ==, and a friend <<.
  */
 
 #ifndef HAND_H
 #define HAND_H
 
+#include <iostream>
 #include "Card.h"
+using namespace std;
 
 class Hand {
     private:
@@ -16,11 +19,14 @@ class Hand {
         int nCards;
         int maxCards;
         float wager;
+        static int objCount;  // how many Hand objects are alive
 
     public:
         Hand();                    // default seat, 12-card room
         Hand(int mx);              // seat with a chosen max
+        Hand(const Hand &other);   // copy constructor: deep copy of cards
         ~Hand();
+        Hand &operator=(const Hand &other);
         void clear();
         void addCard(Card c);
         void setWager(float bet);
@@ -35,6 +41,14 @@ class Hand {
         Card getCard(int i) const;
         void dropLast();           // used when splitting a pair
         void setMax(int mx);       // rebuild the card array
+        static int getObjCount() { return objCount; }
+
+        // operator[] : read one card by index
+        Card operator[](int i) const;
+        // operator== : true when both hands have the same blackjack value
+        bool operator==(const Hand &right) const;
+        // friend << : print faces without making cards public
+        friend ostream &operator<<(ostream &out, const Hand &h);
 };
 
 #endif /* HAND_H */

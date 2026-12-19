@@ -10,12 +10,15 @@
 #include <cstdlib>
 using namespace std;
 
+int Deck::objCount = 0;
+
 Deck::Deck() {
     nCards = 52;
     nShufle = 7;
     nDelt = 0;
     card = new Card[nCards];
     fill();
+    objCount++;
 }
 
 Deck::Deck(int n) {
@@ -24,11 +27,37 @@ Deck::Deck(int n) {
     nDelt = 0;
     card = new Card[nCards];
     fill();
+    objCount++;
+}
+
+Deck::Deck(const Deck &other) {
+    nCards = other.nCards;
+    nShufle = other.nShufle;
+    nDelt = other.nDelt;
+    card = new Card[nCards];
+    for (int i = 0; i < nCards; i++) {
+        card[i] = other.card[i];
+    }
+    objCount++;
 }
 
 Deck::~Deck() {
     delete [] card;
     card = nullptr;
+    objCount--;
+}
+
+Deck &Deck::operator=(const Deck &other) {
+    if (this == &other) return *this;
+    delete [] card;
+    nCards = other.nCards;
+    nShufle = other.nShufle;
+    nDelt = other.nDelt;
+    card = new Card[nCards];
+    for (int i = 0; i < nCards; i++) {
+        card[i] = other.card[i];
+    }
+    return *this;
 }
 
 void Deck::fill() {

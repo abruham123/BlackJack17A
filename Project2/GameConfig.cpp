@@ -9,10 +9,12 @@
 #include <iostream>
 using namespace std;
 
+const float GameConfig::DEFAULT_BJ_PAY = 1.5f;
+
 GameConfig::GameConfig() {
     nDecks = 1;
     hitSoft17 = false;
-    bjPay = 1.5f;
+    bjPay = DEFAULT_BJ_PAY;
 }
 
 GameConfig::GameConfig(int decks, bool hitSoft, float pay) {
@@ -22,7 +24,7 @@ GameConfig::GameConfig(int decks, bool hitSoft, float pay) {
 void GameConfig::setConfig(int decks, bool hitSoft, float pay) {
     nDecks = (decks < 1) ? 1 : decks;
     hitSoft17 = hitSoft;
-    bjPay = (pay > 0.0f) ? pay : 1.5f;
+    bjPay = (pay > 0.0f) ? pay : DEFAULT_BJ_PAY;
 }
 
 bool GameConfig::save(fstream &out) const {

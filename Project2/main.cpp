@@ -2,9 +2,10 @@
  * File:   main.cpp
  * Author: Abraham Murillo
  * Created on December 18, 2026
- * Purpose: Project 2 Version 1 — Blackjack rebuilt with Chapter 13 classes.
- *          Same rules as Project 1: hit/stand/double/split, dealer 17,
- *          3:2 blackjack, no insurance, bankroll + W/L, binary save.
+ * Purpose: Project 2 Version 2 — Chapter 14 on top of the V1 classes.
+ *          Adds static members, a friend <<, copy constructors,
+ *          operators [] and ==, and a Table that aggregates the game.
+ *          Rules stay the same as Project 1 / V1.
  */
 
 //System Libraries
@@ -24,10 +25,10 @@ using namespace std;
 #include "Player.h"
 #include "GameConfig.h"
 #include "PlayerRecord.h"
+#include "Table.h"
 
 //Global Constants Only, No Global Variables
 const bool  HIT_SOFT_17 = false;
-const float BJ_PAY      = 1.5f;
 const int   MAX_CARDS   = 12;
 const int   MAX_HANDS   = 4;
 
@@ -41,7 +42,7 @@ int main(int, char**) {
     srand(static_cast<unsigned int>(time(0)));
     cout << fixed << setprecision(2);
 
-    GameConfig cfg(1, HIT_SOFT_17, BJ_PAY);
+    GameConfig cfg(1, HIT_SOFT_17, GameConfig::getDefaultBjPay());
 
     fstream cfgFile;
     fstream recFile;
@@ -53,21 +54,22 @@ int main(int, char**) {
     }
     cfg.save(cfgFile);
 
-    // Array of PlayerRecord objects for the checkoff "arrays of objects"
     PlayerRecord recs[1];
+    Table table(cfg, MAX_HANDS, MAX_CARDS, 100.0f);
+    table.getDeck().shuffle();
 
-    Deck deck(52 * cfg.getNDecks());
-    Dealer dealer(MAX_CARDS);
-    Player player("Abraham", MAX_HANDS, MAX_CARDS, 100.0f);
-
-    deck.shuffle();
-
-    cout << "\n===== BLACKJACK Project 2 v1 =====\n";
+    cout << "\n===== BLACKJACK Project 2 v2 =====\n";
     cout << "Bankroll starts at $100.  No insurance.\n";
     cout << "[h] hit  [s] stand  [d] double  [p] split\n";
+    cout << "Hands alive: " << Hand::getObjCount()
+         << "  Decks alive: " << Deck::getObjCount() << "\n";
 
     char again = 'y';
     while (again == 'y' || again == 'Y') {
+        Player &player = table.getPlayer();
+        Dealer &dealer = table.getDealer();
+        Deck &deck = table.getDeck();
+
         if (!player.canPlay()) {
             cout << "\nOut of money. Thanks for playing.\n";
             break;
@@ -83,18 +85,18 @@ int main(int, char**) {
             continue;
         }
 
-        dealer.clearHand();
-        player.startRound(bet);
-
-        player.hit(0, deck.deal());
-        dealer.takeCard(deck.deal());
-        player.hit(0, deck.deal());
-        dealer.takeCard(deck.deal());
+        table.startRound(bet);
+        table.dealOpening();
 
         dealer.showUpCard();
         cout << "You:    ";
         player.showHand(0);
         cout << "\n";
+
+        // Copy constructor: snapshot of the opening hand
+        Hand opening(player.getHand(0));
+        cout << "Opening snapshot: " << opening
+             << "  first card " << opening[0].face() << opening[0].suit() << "\n";
 
         bool playerBJ = (player.getHand(0).getNCards() == 2 &&
                          player.getHand(0).getValue() == 21);
@@ -103,7 +105,7 @@ int main(int, char**) {
         if (playerBJ || dealerBJ) {
             dealer.showHand();
             settleHand(player, player.getHand(0), dealer.getHand(),
-                       playerBJ, cfg.getBjPay());
+                       playerBJ, table.getConfig().getBjPay());
         } else {
             bool firstAction = true;
             bool handDone = false;
@@ -165,12 +167,18 @@ int main(int, char**) {
             for (int h = 0; h < player.getNHands(); h++) {
                 if (!player.getHand(h).isBust()) anyAlive = true;
             }
-            if (anyAlive) dealer.play(deck, cfg.getHitSoft17());
+            if (anyAlive) dealer.play(deck, table.getConfig().getHitSoft17());
 
             dealer.showHand();
             for (int h = 0; h < player.getNHands(); h++) {
+                // operator== : same blackjack total is a push candidate
+                if (player.getHand(h) == dealer.getHand() &&
+                    !player.getHand(h).isBust() &&
+                    dealer.getValue() <= 21) {
+                    cout << "  Totals match.\n";
+                }
                 settleHand(player, player.getHand(h), dealer.getHand(),
-                           false, cfg.getBjPay());
+                           false, table.getConfig().getBjPay());
             }
         }
 
@@ -179,8 +187,9 @@ int main(int, char**) {
         cin >> again;
     }
 
-    recs[0].setRecord(player.getName(), player.getBankroll(),
-                      player.getGames(), player.getWins(), player.getLosses());
+    recs[0].setRecord(table.getPlayer().getName(), table.getPlayer().getBankroll(),
+                      table.getPlayer().getGames(), table.getPlayer().getWins(),
+                      table.getPlayer().getLosses());
     recs[0].save(recFile);
     cout << "\nSaved: ";
     recs[0].display();

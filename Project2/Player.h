@@ -3,7 +3,8 @@
  * Author: Abraham Murillo
  * Created on December 18, 2026
  * Purpose: Player class specification. Name, bankroll, W/L, and an
- *          array of Hand objects for splits.
+ *          array of Hand objects for splits. Version 2 adds a copy
+ *          constructor so the Hand array is deep-copied.
  */
 
 #ifndef PLAYER_H
@@ -25,10 +26,14 @@ class Player {
         int losses;
         int games;
 
+        void copyHands(const Player &other);
+
     public:
         Player();
         Player(const char nm[], int mxHands, int mxCards, float bank);
+        Player(const Player &other);
         ~Player();
+        Player &operator=(const Player &other);
         void setName(const char nm[]);
         void clearHands();
         void startRound(float bet);

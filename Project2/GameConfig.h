@@ -16,6 +16,7 @@ class GameConfig {
         int nDecks;
         bool hitSoft17;
         float bjPay;
+        static const float DEFAULT_BJ_PAY;  // 3:2, shared by every config
 
     public:
         GameConfig();
@@ -24,6 +25,7 @@ class GameConfig {
         int getNDecks() const { return nDecks; }          // inline
         bool getHitSoft17() const { return hitSoft17; }
         float getBjPay() const { return bjPay; }
+        static float getDefaultBjPay() { return DEFAULT_BJ_PAY; }
         bool save(fstream &out) const;
         bool load(fstream &in);
         void display() const;
