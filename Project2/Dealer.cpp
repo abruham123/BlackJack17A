@@ -9,33 +9,32 @@
 #include <iostream>
 using namespace std;
 
-Dealer::Dealer() : hand(12) {
+Dealer::Dealer() : Player("Dealer", 1, 12, 1.0f) {
 }
 
-Dealer::Dealer(int maxCards) : hand(maxCards) {
+Dealer::Dealer(int maxCards) : Player("Dealer", 1, maxCards, 1.0f) {
 }
 
 Dealer::~Dealer() {
-    // Hand destructor frees that seat's cards
 }
 
 void Dealer::clearHand() {
-    hand.clear();
+    clearHands();
 }
 
 void Dealer::takeCard(Card c) {
-    hand.addCard(c);
+    hit(0, c);
 }
 
 void Dealer::play(Deck &deck, bool hitSoft17) {
     while (true) {
-        int v = hand.getValue();
+        int v = getValue();
         if (v < 17) {
-            hand.addCard(deck.deal());
+            hit(0, deck.deal());
         } else if (v > 17) {
             break;
-        } else if (hitSoft17 && hand.isSoft()) {
-            hand.addCard(deck.deal());
+        } else if (hitSoft17 && Player::getHand(0).isSoft()) {
+            hit(0, deck.deal());
         } else {
             break;
         }
@@ -43,18 +42,22 @@ void Dealer::play(Deck &deck, bool hitSoft17) {
 }
 
 void Dealer::showUpCard() const {
-    Card up = hand.getCard(0);
+    Card up = Player::getHand(0).getCard(0);
     cout << "Dealer: " << up.face() << up.suit() << " ??\n";
 }
 
 void Dealer::showHand() const {
-    cout << "Dealer: " << hand << "\n";
+    cout << "Dealer: " << Player::getHand(0) << "\n";
+}
+
+void Dealer::show() const {
+    showHand();
 }
 
 int Dealer::getValue() const {
-    return hand.getValue();
+    return Player::getHand(0).getValue();
 }
 
 bool Dealer::hasBlackjack() const {
-    return (hand.getNCards() == 2 && hand.getValue() == 21);
+    return (Player::getHand(0).getNCards() == 2 && Player::getHand(0).getValue() == 21);
 }

@@ -9,6 +9,7 @@
 #define PLAYERRECORD_H
 
 #include <fstream>
+#include <string>
 using namespace std;
 
 class PlayerRecord {
@@ -20,10 +21,15 @@ class PlayerRecord {
         int losses;
 
     public:
+        class FileError {
+            public:
+                string what() const { return "Could not open a save file."; }
+        };
+
         PlayerRecord();
         PlayerRecord(const char nm[], float bank, int g, int w, int l);
         void setRecord(const char nm[], float bank, int g, int w, int l);
-        const char *getName() const { return name; }   // inline
+        const char *getName() const { return name; }
         float getBankroll() const { return bankroll; }
         int getGames() const { return games; }
         int getWins() const { return wins; }
