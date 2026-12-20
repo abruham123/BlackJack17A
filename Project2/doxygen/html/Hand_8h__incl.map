@@ -1,7 +1,0 @@
-<map id="Hand.h" name="Hand.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="55,5,119,32"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,80,78,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,31,60,68,55,65,77,34"/>
-<area shape="rect" id="Node000003" href="$Card_8h.html" title=" " alt="" coords="102,80,163,107"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="96,30,119,67,114,67,94,35"/>
-</map>

@@ -1,7 +1,0 @@
-<map id="readChoice" name="readChoice">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,95,56"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="24,29,20,21,23,11,34,5,50,3,68,5,78,14,73,14,66,10,50,8,35,10,28,14,26,20,30,29"/>
-<area shape="rect" id="Node000002" href="$main_8cpp.html#a2349999c2f37c0674131fd63254bb6fa" title=" " alt="" coords="143,29,246,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,40,130,42,125,43,95,45"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="169,28,165,21,168,11,178,5,195,3,212,5,223,15,218,14,210,10,195,8,180,10,172,14,170,20,174,30"/>
-</map>

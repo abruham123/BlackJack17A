@@ -1,8 +1,0 @@
-<map id="PlayerRecord::setRecord" name="PlayerRecord::setRecord">
-<area shape="rect" id="Node000001" title=" " alt="" coords="244,43,414,69"/>
-<area shape="rect" id="Node000002" href="$classPlayerRecord.html#ab988cd4253f0c8acf908dafe9d451f0b" title=" " alt="" coords="5,5,196,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,40,186,35,186,30,231,39"/>
-<area shape="rect" id="Node000003" href="$main_8cpp.html#a2c3f6775325c30275d11c6abee2db6a0" title=" " alt="" coords="75,80,126,107"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,72,127,92,126,87,226,73"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="137,76,141,70,137,65,124,60,101,59,73,61,61,67,62,74,77,85,72,86,58,77,57,65,72,56,100,53,125,55,140,61,146,70,140,80"/>
-</map>

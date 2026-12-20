@@ -1,9 +1,0 @@
-<map id="AbsPlayer::setName" name="AbsPlayer::setName">
-<area shape="rect" id="Node000001" title=" " alt="" coords="177,56,320,83"/>
-<area shape="rect" id="Node000002" href="$classPlayer.html#a37f7f534f6cb272e8acb990865b0a401" title=" " alt="" coords="15,5,119,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,52,118,35,118,30,186,50"/>
-<area shape="rect" id="Node000003" href="$classPlayer.html#a4a8b7f689e924b15a9e6f9888983fb43" title=" " alt="" coords="15,56,119,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,70,120,72,120,67,164,68"/>
-<area shape="rect" id="Node000004" href="$classPlayer.html#a36425d47a907d6fbf6d5b7b58bec5e77" title=" " alt="" coords="5,107,129,133"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,87,119,109,117,103,181,88"/>
-</map>
