@@ -1,8 +1,0 @@
-<map id="Dealer::showHand" name="Dealer::showHand">
-<area shape="rect" id="Node000001" title=" " alt="" coords="152,55,284,81"/>
-<area shape="rect" id="Node000002" href="$main_8cpp.html#a2c3f6775325c30275d11c6abee2db6a0" title=" " alt="" coords="30,29,80,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,57,80,49,80,44,139,54"/>
-<area shape="rect" id="Node000003" href="$classDealer.html#a902fb62f7dc1b0db14a08a789c91471e" title=" " alt="" coords="5,80,104,107"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="134,81,105,88,105,83,140,80"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="82,15,73,10,55,8,38,10,29,15,27,20,32,29,27,30,22,21,25,11,36,5,55,3,75,5,87,14"/>
-</map>

@@ -1,9 +1,0 @@
-<map id="AbsPlayer.cpp" name="AbsPlayer.cpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="49,5,156,32"/>
-<area shape="rect" id="Node000002" href="$AbsPlayer_8h.html" title=" " alt="" coords="5,80,99,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,35,71,69,67,66,95,30"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="123,80,184,107"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="112,30,139,67,133,68,111,35"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="25,155,79,181"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="54,105,55,140,49,138,50,109"/>
-</map>
