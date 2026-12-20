@@ -1,0 +1,126 @@
+<mxfile host="app.diagrams.net" agent="Abraham-Blackjack">
+  <diagram id="main-p2v3" name="main">
+    <mxGraphModel dx="954" dy="807" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1600" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="Project 2 v3 — main flowchart" vertex="1">
+          <mxGeometry height="30" width="420" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#ffffff;" value="main" vertex="1">
+          <mxGeometry height="50" width="140" x="90" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="setup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="setup" parent="1" style="strokeWidth=2;html=1;shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;fillColor=#ffffff;" value="srand, money format&#xa;open config.bin / players.bin&#xa;catch FileError" vertex="1">
+          <mxGeometry height="70" width="200" x="60" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="setup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="fileok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fileok" parent="1" style="strokeWidth=2;html=1;shape=rhombus;whiteSpace=wrap;fillColor=#ffffff;" value="files open?" vertex="1">
+          <mxGeometry height="80" width="140" x="90" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="e3n" edge="1" parent="1" source="fileok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="ret1" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ret1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#ffffff;" value="return 1" vertex="1">
+          <mxGeometry height="50" width="120" x="320" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="e3y" edge="1" parent="1" source="fileok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="load" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="load" parent="1" style="strokeWidth=2;html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;" value="load GameConfig&#xa;load PlayerRecord history&#xa;into vector and SimpleVector" vertex="1">
+          <mxGeometry height="70" width="200" x="60" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="load" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="table" parent="1" style="strokeWidth=2;html=1;shape=process;whiteSpace=wrap;fillColor=#ffffff;" value="build Table&#xa;shuffle Deck" vertex="1">
+          <mxGeometry height="55" width="160" x="80" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="table" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="again">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="again" parent="1" style="strokeWidth=2;html=1;shape=rhombus;whiteSpace=wrap;fillColor=#ffffff;" value="play again&#xa;and bankroll &gt; 0?" vertex="1">
+          <mxGeometry height="90" width="160" x="80" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="e6n" edge="1" parent="1" source="again" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="save" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6y" edge="1" parent="1" source="again" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="bet" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bet" parent="1" style="strokeWidth=2;html=1;shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;fillColor=#ffffff;" value="read bet&#xa;reject letters&#xa;checkBet / InvalidBet" vertex="1">
+          <mxGeometry height="70" width="180" x="360" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="bet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="betok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="betok" parent="1" style="strokeWidth=2;html=1;shape=rhombus;whiteSpace=wrap;fillColor=#ffffff;" value="bet valid?" vertex="1">
+          <mxGeometry height="80" width="140" x="380" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="e8n" edge="1" parent="1" source="betok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="again" value="no">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="760" />
+              <mxPoint x="160" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8y" edge="1" parent="1" source="betok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="deal" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="deal" parent="1" style="strokeWidth=2;html=1;shape=process;whiteSpace=wrap;fillColor=#ffffff;" value="startRound, deal 4 cards&#xa;show up-card and player hand&#xa;copy opening Hand" vertex="1">
+          <mxGeometry height="70" width="200" x="350" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="deal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="bj">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bj" parent="1" style="strokeWidth=2;html=1;shape=rhombus;whiteSpace=wrap;fillColor=#ffffff;" value="natural&#xa;blackjack?" vertex="1">
+          <mxGeometry height="80" width="140" x="380" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="e10y" edge="1" parent="1" source="bj" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="settle" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10n" edge="1" parent="1" source="bj" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="act" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="act" parent="1" style="strokeWidth=2;html=1;shape=process;whiteSpace=wrap;fillColor=#ffffff;" value="hit / stand / double / split&#xa;dealer draws to 17" vertex="1">
+          <mxGeometry height="60" width="200" x="640" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="act" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="settle">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="settle" parent="1" style="strokeWidth=2;html=1;shape=process;whiteSpace=wrap;fillColor=#ffffff;" value="settle each hand&#xa;show seats through AbsPlayer*" vertex="1">
+          <mxGeometry height="60" width="200" x="350" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="settle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="ask">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ask" parent="1" style="strokeWidth=2;html=1;shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;fillColor=#ffffff;" value="Again (y/n)?" vertex="1">
+          <mxGeometry height="50" width="180" x="360" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="ask" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="again">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="1160" />
+              <mxPoint x="40" y="1160" />
+              <mxPoint x="40" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="save" parent="1" style="strokeWidth=2;html=1;shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;fillColor=#ffffff;" value="append PlayerRecord&#xa;close files" vertex="1">
+          <mxGeometry height="60" width="200" x="60" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;" target="ret0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ret0" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#ffffff;" value="return 0" vertex="1">
+          <mxGeometry height="50" width="140" x="90" y="780" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
